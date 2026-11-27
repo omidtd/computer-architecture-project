@@ -1,0 +1,50 @@
+step 2,3 :
+
+sudo docker run --rm -it --gpus all \
+  -v ~/ca-project:/app \
+  -v ~/.cache/huggingface:/root/.cache/huggingface \
+  --entrypoint python3 \
+  ca-vllm-project \
+  /app/benchmark_script.py
+
+#####
+
+step 4 :
+
+sudo docker run --rm -it --gpus all \
+  -v ~/ca-project:/app \
+  -e LMCACHE_LOCAL_DISK=file:///app/lmcache_nvme/ \
+  -e LMCACHE_MAX_LOCAL_DISK_SIZE=10.0 \
+  -e LMCACHE_VRAM_PERCENTAGE=0.01 \
+  --entrypoint python3 \
+  ca-vllm-project \
+  /app/benchmark_script.py
+
+#####
+
+step 5 :
+
+    use_odirect: true :
+        sudo docker run --rm -it --gpus all \
+        -v ~/ca-project:/app \
+        -e LMCACHE_EXTRA_CONFIG='{"use_odirect": true, "disk_io_threads": 8}' \
+        --entrypoint python3 \
+        ca-vllm-project \
+        /app/benchmark_script.py
+
+    use_odirect: false :
+        sudo docker run --rm -it --gpus all \
+        -v ~/ca-project:/app \
+        -e LMCACHE_EXTRA_CONFIG='{"use_odirect": false, "disk_io_threads": 8}' \
+        --entrypoint python3 \
+        ca-vllm-project \
+        /app/benchmark_script.py
+
+#####
+
+step 6 :
+
+##### در این قسمت مانند قسمت های قبل دستورمان را وارد می‌کردیم و تنها میزان LMCACHE_CHUNK_SIZE را مشخص می‌کردیم
+
+
+

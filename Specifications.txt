@@ -1,0 +1,31 @@
+CPU : 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz
+GPU : NVIDIA GeForce RTX 3060 Laptop GPU
+SSD : nvme0n1     SAMSUNG MZVLB1T0HBLR-000L2 disk 953.9G
+        ├─nvme0n1p1                            part    16M
+        ├─nvme0n1p2                            part 702.5G
+        ├─nvme0n1p3                            part     1G
+        ├─nvme0n1p4                            part   9.4G
+        └─nvme0n1p5                            part 240.8G
+OS :    Distributor ID:	Ubuntu
+        Description:	Ubuntu 24.04.1 LTS
+        Release:	24.04
+        Codename:	noble
+RAM :
+	Size: 8 GB
+	Non-Volatile Size: None
+	Volatile Size: 8 GB
+	Cache Size: None
+	Logical Size: None
+	Size: 8 GB
+	Non-Volatile Size: None
+	Volatile Size: 8 GB
+	Cache Size: None
+	Logical Size: None
+
+    RANGE                                  SIZE  STATE REMOVABLE  BLOCK
+    0x0000000000000000-0x0000000047ffffff  1.1G online       yes    0-8
+    0x0000000100000000-0x00000004afffffff 14.8G online       yes 32-149
+
+    Memory block size:       128M
+    Total online memory:    15.9G
+    Total offline memory:      0B

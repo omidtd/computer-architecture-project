@@ -1,0 +1,71 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
+fig, axes = plt.subplots(2, 3, figsize=(16, 9.5))
+fig.suptitle('Performance & Resource Utilization Across 3 Memory Hierarchy Levels', fontsize=15, fontweight='bold')
+
+# داده‌های گام ۲ (GPU-Only)، گام ۳ (DRAM Offload) و گام ۴ (NVMe SSD Offload - میانگین ۴ تکرار)
+categories = ['Step 2\n(GPU-Only)', 'Step 3\n(DRAM)', 'Step 4\n(NVMe SSD)']
+ttft = [1.6041, 1.6045, 1.6480]         # ثانیه (میانگین ۴ اجرای واقعی SSD)
+throughput = [66.57, 66.99, 65.74]     # tokens/s
+gpu_mem = [4557, 5177, 4557]           # MiB
+dram_mem = [3.48, 4.88, 6.54]          # GiB
+cpu_util = [275.7, 275.7, 267.8]       # Percent Peak
+io_wait = [0.0, 0.0, 22.67]            # Percent Peak (حداکثر معطلی دیسک در اوج بار)
+
+colors = ['#1f77b4', '#ff7f0e', '#2ca02c']
+
+# 1. TTFT
+axes[0, 0].bar(categories, ttft, color=colors, width=0.45)
+axes[0, 0].set_title('Time To First Token (TTFT)', fontweight='bold')
+axes[0, 0].set_ylabel('Seconds (s)')
+axes[0, 0].set_ylim(0, 2.2)
+for i, v in enumerate(ttft):
+    axes[0, 0].text(i, v + 0.05, f"{v:.4f}s", ha='center', fontsize=10, fontweight='bold')
+
+# 2. Throughput
+axes[0, 1].bar(categories, throughput, color=colors, width=0.45)
+axes[0, 1].set_title('Throughput Rate', fontweight='bold')
+axes[0, 1].set_ylabel('Tokens / Second')
+axes[0, 1].set_ylim(0, 85)
+for i, v in enumerate(throughput):
+    axes[0, 1].text(i, v + 2, f"{v:.2f}", ha='center', fontsize=10, fontweight='bold')
+
+# 3. GPU VRAM Memory Usage
+axes[0, 2].bar(categories, gpu_mem, color=colors, width=0.45)
+axes[0, 2].set_title('GPU VRAM Usage', fontweight='bold')
+axes[0, 2].set_ylabel('MiB')
+axes[0, 2].set_ylim(0, 6500)
+for i, v in enumerate(gpu_mem):
+    axes[0, 2].text(i, v + 120, f"{v} MiB", ha='center', fontsize=10, fontweight='bold')
+
+# 4. System DRAM Usage
+axes[1, 0].bar(categories, dram_mem, color=colors, width=0.45)
+axes[1, 0].set_title('System DRAM Memory Usage', fontweight='bold')
+axes[1, 0].set_ylabel('GiB')
+axes[1, 0].set_ylim(0, 8)
+for i, v in enumerate(dram_mem):
+    axes[1, 0].text(i, v + 0.15, f"{v:.2f} GiB", ha='center', fontsize=10, fontweight='bold')
+
+# 5. CPU Process Utilization (Peak)
+axes[1, 1].bar(categories, cpu_util, color=colors, width=0.45)
+axes[1, 1].set_title('Process CPU Utilization (Peak)', fontweight='bold')
+axes[1, 1].set_ylabel('Percentage (%)')
+axes[1, 1].set_ylim(0, 320)
+for i, v in enumerate(cpu_util):
+    axes[1, 1].text(i, v + 6, f"{v}%", ha='center', fontsize=10, fontweight='bold')
+
+# 6. CPU I/O Wait Percentage (Peak)
+axes[1, 2].bar(categories, io_wait, color=colors, width=0.45)
+axes[1, 2].set_title('CPU I/O Wait Peak (%iowait)', fontweight='bold')
+axes[1, 2].set_ylabel('Percentage (%)')
+axes[1, 2].set_ylim(0, 28.0)
+for i, v in enumerate(io_wait):
+    axes[1, 2].text(i, v + 0.6, f"{v}%", ha='center', fontsize=10, fontweight='bold')
+
+plt.tight_layout()
+plt.savefig('three_phase_charts.pdf', dpi=300, bbox_inches='tight')
+plt.savefig('three_phase_charts.png', dpi=300, bbox_inches='tight')
+print("Charts saved as three_phase_charts.pdf and three_phase_charts.png successfully!")
